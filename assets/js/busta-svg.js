@@ -67,40 +67,67 @@
   var uid = 0;
   function nuovoId(p) { uid++; return 'bx' + uid + p; }
 
-  // ---------- sigillo tondo: bordo avorio in rilievo (luce calcolata) e, nel campo, il logo FV vero (assets/img/logo.webp) ----------
-  var BORDO_SIG = 'M100,8 C152,7 193,46 192,99 C193,152 153,193 101,192 C47,193 7,154 8,101 C7,47 48,9 100,8 Z';
+  // ---------- sigillo di ceralacca: bordo colato irregolare, campo pressato con anello sottile e,
+  //            in rilievo, il solo monogramma FV del logo (assets/img/monogramma-fv.webp, estratto da logo.webp) ----------
+  var MONO = 'assets/img/monogramma-fv.webp';
+  // contorno della cera: cerchio con qualche ondulazione morbida (sempre uguale grazie al seme)
+  function bordoCera(seme, r) {
+    var rnd = caso(seme), arm = [], pts = [], n = 96, i;
+    for (var k = 2; k <= 7; k++) arm.push([k, (rnd() - .5) * (k < 4 ? 5 : 2.4), rnd() * 6.28]);
+    for (i = 0; i < n; i++) {
+      var a = i / n * Math.PI * 2, rr = r;
+      arm.forEach(function (q) { rr += q[1] * Math.sin(q[0] * a + q[2]); });
+      pts.push([100 + rr * Math.cos(a), 100 + rr * Math.sin(a)]);
+    }
+    var d = 'M' + pt(pts[0]);
+    for (i = 0; i < n; i++) {  // Catmull-Rom -> Bézier
+      var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += ' C' + pt([p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]) + ' ' + pt([p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]) + ' ' + pt(p2);
+    }
+    return d + ' Z';
+  }
   function sigillo(s) {
-    var id = nuovoId('s'), alto = s.alto || 5.5;
+    var id = nuovoId('s'), B = bordoCera(s.seme, 88), M = s.mono, xy = 'x="' + (100 - M / 2) + '" y="' + (100 - M / 2) + '" width="' + M + '" height="' + M + '"';
+    var luce = '<feDistantLight azimuth="225" elevation="48"/>', amb = (1 - s.ombra) * .75;
+    var fn = ['R', 'G', 'B'].map(function (c) { return '<feFunc' + c + ' type="linear" slope="' + s.ombra + '" intercept="' + amb + '"/>'; }).join('');
     return '<svg class="bp" xmlns="' + NS + '" viewBox="0 0 200 200" aria-hidden="true"><defs>' +
-      '<filter id="' + id + 'r" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">' +
-        '<feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="h0"/><feGaussianBlur in="h0" stdDeviation="1.8" result="h"/>' +
-        '<feDiffuseLighting in="h" surfaceScale="' + alto + '" diffuseConstant="1.3" lighting-color="#fff" result="dif"><feDistantLight azimuth="235" elevation="50"/></feDiffuseLighting>' +
-        '<feSpecularLighting in="h" surfaceScale="' + alto + '" specularConstant=".45" specularExponent="24" lighting-color="#fff" result="spe"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>' +
-        '<feFlood flood-color="' + s.col + '" result="col"/><feBlend in="col" in2="dif" mode="multiply" result="cd"/>' +
-        '<feComposite in="spe" in2="cd" operator="arithmetic" k2=".55" k3="1" result="cds"/>' +
+      // mappa delle altezze (grigi) -> cera illuminata: colore, ombre morbide, riflesso
+      '<filter id="' + id + 'r" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">' +
+        '<feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="h0"/><feGaussianBlur in="h0" stdDeviation="1.1" result="h"/>' +
+        '<feDiffuseLighting in="h" surfaceScale="4" diffuseConstant="1.25" lighting-color="#fff" result="d0">' + luce + '</feDiffuseLighting>' +
+        '<feComponentTransfer in="d0" result="dif">' + fn + '</feComponentTransfer>' +
+        '<feSpecularLighting in="h" surfaceScale="4" specularConstant="' + s.spec + '" specularExponent="18" lighting-color="' + s.riflesso + '" result="spe">' + luce + '</feSpecularLighting>' +
+        '<feFlood flood-color="' + s.col + '"/><feBlend in2="dif" mode="multiply" result="cd"/>' +
+        '<feComposite in="spe" in2="cd" operator="arithmetic" k2="' + s.k2 + '" k3="1" result="cds"/>' +
         '<feComposite in="cds" in2="SourceAlpha" operator="in"/></filter>' +
-      '<filter id="' + id + 'o" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter><filter id="' + id + 'p" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6"/></filter>' +
-      '<filter id="' + id + 'i" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.2"/></filter>' +
-      '<clipPath id="' + id + 'c"><circle cx="100" cy="100" r="74"/></clipPath>' +
+      // monogramma un po' ingrossato, come inciso su un timbro
+      '<filter id="' + id + 'm" x="-5%" y="-5%" width="110%" height="110%"><feMorphology operator="dilate" radius=".7"/></filter>' +
+      // colore delle lettere (foglia d'oro sulla cera)
+      '<filter id="' + id + 'L" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceAlpha" operator="dilate" radius=".7" result="a"/><feGaussianBlur in="a" stdDeviation=".35" result="b"/>' +
+        '<feFlood flood-color="' + (s.lettere || '#fff') + '"/><feComposite in2="b" operator="in"/></filter>' +
+      '<filter id="' + id + 'o" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>' +
+      '<filter id="' + id + 'p" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.4"/></filter>' +
+      '<radialGradient id="' + id + 'v" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient>' +
       '</defs>' +
-      '<circle cx="102" cy="106" r="92" fill="#14100a" opacity=".42" filter="url(#' + id + 'o)"/>' +
-      '<circle cx="101" cy="102.5" r="91" fill="#14100a" opacity=".28" filter="url(#' + id + 'p)"/>' +
-      // bordo rialzato
+      // ombra sulla busta
+      '<path d="' + B + '" fill="#0e0a05" opacity=".4" filter="url(#' + id + 'o)" transform="translate(2.5,5)"/>' +
+      '<path d="' + B + '" fill="#0e0a05" opacity=".3" filter="url(#' + id + 'p)" transform="translate(.8,1.8)"/>' +
+      // rilievo: bordo colato alto, campo pressato basso, anello sottile, monogramma in rilievo
       '<g filter="url(#' + id + 'r)">' +
-        '<path d="' + BORDO_SIG + '" fill="#9c9c9c"/>' +
-        '<circle cx="100" cy="100" r="75" fill="#6c6c6c"/><circle cx="100" cy="100" r="76.5" fill="none" stroke="#b4b4b4" stroke-width="4"/>' +
+        '<path d="' + B + '" fill="#8a8a8a"/>' +
+        '<circle cx="100" cy="100" r="80" fill="#b0b0b0" opacity=".5" filter="url(#' + id + 'p)"/>' +
+        '<circle cx="100" cy="100" r="68" fill="#404040"/>' +
+        '<circle cx="100" cy="100" r="63" fill="none" stroke="#9a9a9a" stroke-width="1.2"/>' +
+        '<image href="' + MONO + '" ' + xy + ' filter="url(#' + id + 'm)" opacity=".7"/>' +
       '</g>' +
-      // campo: carta avorio liscia con il logo, appena incassata (ombra interna in alto a sinistra)
-      '<g clip-path="url(#' + id + 'c)">' +
-        '<circle cx="100" cy="100" r="74" fill="' + s.campo + '"/>' +
-        '<image href="assets/img/logo.webp" x="' + (100 - s.logo / 2) + '" y="' + (100 - s.logo / 2) + '" width="' + s.logo + '" height="' + s.logo + '" style="mix-blend-mode:multiply"/>' +
-        '<circle cx="98" cy="97" r="78" fill="none" stroke="#3a2c18" stroke-opacity=".32" stroke-width="7" filter="url(#' + id + 'i)" transform="translate(-1.5,-2)"/>' +
-      '</g>' +
+      (s.lettere ? '<image href="' + MONO + '" ' + xy + ' filter="url(#' + id + 'L)" style="mix-blend-mode:multiply"/>' : '') +
+      '<path d="' + B + '" fill="url(#' + id + 'v)"/>' +
       '</svg>';
   }
 
-  // ---------- la busta: blu, fodera crema, sigillo avorio con il logo sulla punta ----------
-  var BUSTA = { carta: 'polvere', fodera: 'crema', sig: { x: 800, y: 668, w: 26, col: '#efe8da', campo: '#faf6ee', logo: 176 } };
+  // ---------- la busta: blu, fodera crema, sigillo di ceralacca avorio con il monogramma FV dorato sulla punta ----------
+  // (per una ceralacca tutta d'oro come nella busta di riferimento: col '#c9a45c', lettere null, riflesso '#fff6d8', spec .8, k2 .8)
+  var BUSTA = { carta: 'polvere', fodera: 'crema', sig: { x: 800, y: 668, w: 26, seme: 7, mono: 118, col: '#efe6d4', lettere: '#c9a868', ombra: .6, riflesso: '#fff', spec: .6, k2: .7 } };
 
   // grana della carta vera (foto), fusa in sovrimpressione dentro la forma
   function grana(d, w, h) {

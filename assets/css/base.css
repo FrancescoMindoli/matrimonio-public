@@ -324,7 +324,13 @@ h1, h2, h3, p { margin: 0; }
 .rullino__freccia:focus-visible { outline: 2px solid var(--vivo); outline-offset: 3px; }
 .rullino__freccia--prima { left: max(16px, 50% - 520px); } .rullino__freccia--dopo { right: max(16px, 50% - 520px); }
 .rullino__freccia:disabled { opacity: 0; pointer-events: none; }
-@media (pointer: coarse) { .rullino__freccia { display: none; } }
+/* sul telefono: frecce più piccole vicino ai bordi, e ogni swipe si ferma su una foto centrata */
+@media (pointer: coarse), (max-width: 759px) {
+  .rullino__freccia { width: 40px; height: 40px; background: rgb(var(--bg-rgb) / .92); }
+  .rullino__freccia--prima { left: 10px; } .rullino__freccia--dopo { right: 10px; }
+  .rullino__freccia:hover { background: rgb(var(--bg-rgb) / .92); color: var(--accento); }
+}
+@media (pointer: coarse) { .rullino__scorri { scroll-snap-type: x mandatory; } .rullino__scorri.is-trascinato { scroll-snap-type: none; } }
 
 /* linea del tempo: un righello con gli anni che scorre insieme al rullino, l'indice al centro resta fermo */
 .tempo {
