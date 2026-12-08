@@ -24,22 +24,29 @@
   var musica = document.getElementById('musica'), btnMusica = document.getElementById('btn-musica');
   var VOLUME = .6, rampa = null, spenta = false;
   try { spenta = localStorage.getItem('musica') === 'spenta'; } catch (e) {}
-  function dissolvi(fino, poi) {
+  // iPhone/iPad: il volume non si può cambiare da codice (resta sempre 1), quindi niente dissolvenze, si ferma e basta
+  var volumeRegolabile = (function () { try { var a = document.createElement('audio'); a.volume = .5; return a.volume === .5; } catch (e) { return false; } })();
+  // dissolvenza a passi contati: finisce sempre, anche se il browser ignora il volume
+  function dissolvi(fino, ms, poi) {
     clearInterval(rampa);
-    var passo = (fino - musica.volume) / 50;
+    if (!volumeRegolabile) { if (poi) poi(); return; }
+    var da = musica.volume, passi = Math.max(1, Math.round(ms / 50)), n = 0;
     rampa = setInterval(function () {
-      var v = musica.volume + passo;
-      if ((passo >= 0 && v >= fino) || (passo < 0 && v <= fino)) { musica.volume = fino; clearInterval(rampa); if (poi) poi(); return; }
-      musica.volume = Math.max(0, Math.min(1, v));
-    }, 50);   // circa 2,5 secondi
+      n++;
+      musica.volume = Math.max(0, Math.min(1, da + (fino - da) * n / passi));
+      if (n >= passi) { clearInterval(rampa); if (poi) poi(); }
+    }, 50);
   }
   function suona() {
     if (!musica || spenta) return;
-    if (musica.paused) musica.volume = 0;
+    if (musica.paused && volumeRegolabile) musica.volume = 0;
     var p = musica.play();
-    if (p && p.then) p.then(function () { dissolvi(VOLUME); }).catch(function () {});
+    if (p && p.then) p.then(function () {
+      if (spenta) { musica.pause(); return; }   // spenta mentre stava partendo
+      dissolvi(VOLUME, 2500);
+    }).catch(function () {});
   }
-  function abbassa() { if (musica && !musica.paused) dissolvi(0, function () { musica.pause(); }); }
+  function abbassa(ms) { if (musica && !musica.paused) dissolvi(0, ms, function () { musica.pause(); }); }
   function aggiornaBtnMusica() {
     btnMusica.classList.toggle('is-spenta', spenta);
     btnMusica.setAttribute('aria-pressed', spenta);
@@ -51,7 +58,7 @@
       spenta = !spenta;
       try { localStorage.setItem('musica', spenta ? 'spenta' : 'accesa'); } catch (e) {}
       aggiornaBtnMusica();
-      if (spenta) abbassa(); else suona();
+      if (spenta) abbassa(400); else suona();
     });
     aggiornaBtnMusica();
   }
@@ -130,7 +137,7 @@
   function chiudi() {
     if (occupato || !aperta) return;
     occupato = true; aperta = false;
-    abbassa();
+    abbassa(1500);
     inCima();
     richiudiFisso.hidden = true;
     document.body.classList.add('bloccato');
