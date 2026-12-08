@@ -315,7 +315,7 @@ h1, h2, h3, p { margin: 0; }
 .rullino__fine span { font-family: var(--f-script); font-size: clamp(1.7rem, 4.6vw, 2.3rem); line-height: 1.15; color: #f3dfbd; }
 .rullino__fine small { font-family: var(--f-caps); font-weight: 600; letter-spacing: .24em; font-size: .8rem; color: #e8963a; }
 .rullino__freccia {
-  position: absolute; z-index: 3; top: calc(10px + 26px + var(--hr) / 2); translate: 0 -50%; width: 46px; height: 46px; display: grid; place-items: center; padding: 0; cursor: pointer;
+  position: absolute; z-index: 3; top: calc(var(--hr) + 118px);   /* all'altezza della linea degli anni, sotto il rullino: sulle foto si aprivano quelle */ translate: 0 -50%; width: 46px; height: 46px; display: grid; place-items: center; padding: 0; cursor: pointer;
   border-radius: 50%; border: 1px solid var(--linea); background: rgb(var(--bg-rgb) / .9); color: var(--accento);
   box-shadow: 0 6px 16px rgb(var(--sh) / .2); transition: opacity .3s, background .2s, color .2s;
 }
