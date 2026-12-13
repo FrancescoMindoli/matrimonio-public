@@ -265,8 +265,8 @@ h1, h2, h3, p { margin: 0; }
 /* il contenitore sta sul centro del pallino, largo zero: tutto si posiziona in px rispetto al centro del pallino */
 .medagliette { position: absolute; top: calc(15px + var(--punto) / 2); left: calc(var(--col-ora) + 18px + var(--punto) / 2); width: 0; height: 0; z-index: 2; pointer-events: none; }
 @media (max-width: 759px) { .medagliette { left: calc(var(--col-ora) + 12px + var(--punto) / 2); } }
-/* accanto, a sinistra: il mazzo di fiori di Valeria (delfinio blu, dalie pesca, rametti dorati); le medagliette ci stanno appena davanti */
-.medagliette__fiori { position: absolute; top: 14px; left: -70px; width: 72px; max-width: none; height: auto; }
+/* dietro le medagliette: il mazzo di fiori di Valeria (delfinio, dalie, rametti dorati) nei colori pastello del sito */
+.medagliette__fiori { position: absolute; top: 7px; left: -50px; width: 64px; max-width: none; height: auto; }
 /* catenelle e medagliette dondolano insieme, appese al pallino */
 .medagliette__appese { position: absolute; top: 0; left: 0; width: 0; height: 0; transform-origin: 0 0; animation: dondola 5.6s ease-in-out infinite alternate; filter: drop-shadow(1px 3px 2px rgb(var(--sh) / .22)); }
 .medagliette__catene { position: absolute; top: -2px; left: -20px; width: 40px; max-width: none; height: auto; }
@@ -277,7 +277,7 @@ h1, h2, h3, p { margin: 0; }
 .medaglietta img { display: block; width: 100%; height: auto; }
 @keyframes dondola { from { rotate: -2deg; } to { rotate: 2deg; } }
 @media (prefers-reduced-motion: reduce) { .medagliette__appese, .medaglietta { animation: none !important; } }
-.timeline__voce--medagliette { min-height: 152px; }   /* le medagliette finiscono giusto prima dell'aperitivo */
+.timeline__voce--medagliette { min-height: 140px; }   /* le medagliette finiscono giusto prima dell'aperitivo */
 /* le medagliette si toccano: col dito sopra dondolano di più, toccate si avvicinano (medagliette.js) */
 .medagliette--leggibili .medaglietta { pointer-events: auto; cursor: zoom-in; padding: 0; border: 0; background: none; font: inherit; -webkit-tap-highlight-color: transparent; }
 .medagliette--leggibili .medaglietta:hover { animation: dondola-forte 1.6s ease-in-out infinite alternate; }
