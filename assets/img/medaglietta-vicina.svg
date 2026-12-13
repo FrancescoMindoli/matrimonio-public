@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 60 106" width="60" height="106">
+  <!-- la medaglietta di Francesco e Valeria, dipinta ad acquerello: metallo tortora opaco, macchiato, bordo più scuro.
+       La frase è quella incisa sull'originale; qui, nella versione ravvicinata, si legge bene. -->
+  <defs>
+    <!-- bordi appena irregolari, come dipinti -->
+    <filter id="mano" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="4" result="rumore"/>
+      <feDisplacementMap in="SourceGraphic" in2="rumore" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- macchie di pigmento, scure -->
+    <filter id="macchie" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="21"/>
+      <feColorMatrix values="0 0 0 0 .33  0 0 0 0 .3  0 0 0 0 .26  0 0 0 1 -.42"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <!-- macchie chiare, dove la carta "respira" -->
+    <filter id="schiarite" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="5"/>
+      <feColorMatrix values="0 0 0 0 .96  0 0 0 0 .94  0 0 0 0 .9  0 0 0 1 -.5"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="sfuma" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+    <linearGradient id="metallo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bbb1a2"/>
+      <stop offset=".4" stop-color="#a39888"/>
+      <stop offset=".7" stop-color="#aea393"/>
+      <stop offset="1" stop-color="#887d6e"/>
+    </linearGradient>
+    <mask id="foro">
+      <rect width="60" height="106" fill="#fff"/>
+      <circle cx="30" cy="21" r="3.4" fill="#000"/>
+    </mask>
+    <!-- la frase, in verticale come sull'originale: la prima riga è quella più a destra -->
+    <g id="frase" font-family="Consolas, Menlo, 'DejaVu Sans Mono', 'Courier New', monospace" font-weight="700" font-size="7" letter-spacing=".05" transform="translate(30 30) rotate(90)">
+      <text x="0" y="-14">SEI LA RAGIONE</text>
+      <text x="0" y="-6.6">PIÙ PROFONDA</text>
+      <text x="0" y=".8">DI OGNI MIO</text>
+      <text x="0" y="8.2">GESTO</text>
+      <text x="8" y="15.6">19-06-14</text>
+    </g>
+  </defs>
+
+  <g mask="url(#foro)" filter="url(#mano)">
+    <!-- campitura ad acquerello -->
+    <rect x="3" y="12" width="54" height="92" rx="11" fill="url(#metallo)"/>
+    <rect x="3" y="12" width="54" height="92" rx="11" fill="#000" filter="url(#macchie)"/>
+    <rect x="3" y="12" width="54" height="92" rx="11" fill="#000" filter="url(#schiarite)"/>
+    <!-- luce al centro, più scuro verso i bordi -->
+    <ellipse cx="27" cy="52" rx="15" ry="28" fill="#efe9df" fill-opacity=".3" filter="url(#sfuma)"/>
+    <!-- bordo arrotolato: il colore si accumula sul contorno -->
+    <rect x="3.7" y="12.7" width="52.6" height="90.6" rx="10.4" fill="none" stroke="#5e564b" stroke-opacity=".55" stroke-width="1.8"/>
+    <rect x="7.3" y="16.3" width="45.4" height="83.4" rx="7.6" fill="none" stroke="#5e564b" stroke-opacity=".45" stroke-width=".8"/>
+    <rect x="8" y="17" width="45.4" height="83.4" rx="7.6" fill="none" stroke="#f3eee6" stroke-opacity=".5" stroke-width=".7"/>
+    <!-- la frase incisa: luce sotto, segno sopra -->
+    <use xlink:href="#frase" href="#frase" fill="#f1ece3" fill-opacity=".55" transform="translate(-.3 -.3)"/>
+    <use xlink:href="#frase" href="#frase" fill="#3f392f" fill-opacity=".85"/>
+  </g>
+  <!-- contorno a matita -->
+  <rect x="3.3" y="12.3" width="53.4" height="91.4" rx="11" fill="none" stroke="#4a4339" stroke-opacity=".6" stroke-width=".55" filter="url(#mano)"/>
+  <circle cx="30" cy="21" r="3.8" fill="none" stroke="#4a4339" stroke-opacity=".6" stroke-width=".6"/>
+  <!-- anellino d'argento che lega la medaglietta alla catenella -->
+  <ellipse cx="30" cy="13.5" rx="3.6" ry="9" fill="none" stroke="#c9c3b9" stroke-width="1.6"/>
+  <ellipse cx="30" cy="13.5" rx="3.6" ry="9" fill="none" stroke="#4a4339" stroke-opacity=".55" stroke-width=".4"/>
+</svg>

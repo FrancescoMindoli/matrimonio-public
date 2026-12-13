@@ -1,4 +1,4 @@
-// Le medagliette (sulla busta e nel programma, alle 11:00): toccandone una si stacca dalla catenella, si avvicina e gira in orizzontale,
+// Le medagliette nel programma (alle 11:00): toccandone una si stacca dalla catenella, si avvicina e gira in orizzontale,
 // così si legge la frase incisa. Un altro tocco (o Esc) la rimanda al suo posto.
 (function () {
   var FRASE = 'Sei la ragione più profonda di ogni mio gesto. 19-06-14';
@@ -23,7 +23,7 @@
     velo.setAttribute('role', 'dialog');
     velo.setAttribute('aria-label', 'La medaglietta: ' + FRASE);
     var copia = document.createElement('img');
-    copia.src = img.src; copia.alt = FRASE; copia.className = 'medaglia-vicina__foto';
+    copia.src = img.getAttribute('data-vicina') || img.src; copia.alt = FRASE;   // da vicino: la versione con la frase ben marcata copia.className = 'medaglia-vicina__foto';
     copia.style.width = a.largh + 'px';
     velo.appendChild(copia);
     var chiudi = document.createElement('button');

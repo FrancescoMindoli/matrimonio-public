@@ -261,36 +261,45 @@ h1, h2, h3, p { margin: 0; }
   .luogo { grid-template-columns: 1fr 1fr; gap: 32px; }
 }
 
-/* ===== Le medagliette: il simbolo di Francesco e Valeria, appese dall'alto ai due lati sulla busta, e al pallino delle 11:00 nel programma ===== */
+/* ===== Le medagliette: il simbolo di Francesco e Valeria, dipinte ad acquerello e appese al pallino delle 11:00 (il rito) nel programma ===== */
+/* il contenitore sta sul centro del pallino, largo zero: tutto si posiziona rispetto alla linea del tempo */
 .medagliette {
-  --dist: min(40vw, 340px);            /* distanza dal centro della pagina */
-  --largh: clamp(38px, 10vw, 56px);   /* larghezza della piastrina */
-  position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 2; pointer-events: none;
+  --largh: clamp(26px, 7vw, 34px);   /* larghezza della piastrina */
+  position: absolute; top: 31px; left: calc(var(--col-ora) + 18px + var(--punto) / 2); width: 0; height: 0; z-index: 2; pointer-events: none;
 }
+@media (max-width: 759px) { .medagliette { left: calc(var(--col-ora) + 12px + var(--punto) / 2); } }
+/* dietro: macchia pesca e rametti ad acquerello ai due lati della linea */
+.medagliette__rametti { position: absolute; top: -10px; left: 0; width: calc(var(--largh) * 4.1); max-width: none; height: auto; translate: -50% 0; }
+/* ogni medaglietta: catenella a due fili che scende dal pallino, poi la piastrina; dondola appesa al pallino */
 .medaglietta {
   position: absolute; top: 0; width: var(--largh); display: flex; flex-direction: column; align-items: center;
   translate: -50% 0; transform-origin: 50% 0; animation: dondola 5.6s ease-in-out infinite alternate;
-  filter: drop-shadow(2px 5px 4px rgb(var(--sh) / .28));
+  filter: drop-shadow(1px 4px 3px rgb(var(--sh) / .25));
 }
-.medaglietta--sx { left: calc(50% - var(--dist)); --catena: var(--catena-sx, 120px); --giro: 7deg; animation-duration: 4.9s; }
-.medaglietta--dx { left: calc(50% + var(--dist)); --catena: var(--catena-dx, 146px); --giro: -5deg; animation-delay: -2.3s; }
-/* catenella a pallini, finisce dentro l'anellino in cima alla piastrina */
-.medaglietta__catena {
-  width: 6px; height: var(--catena); margin-bottom: calc(var(--largh) * -.08);
-  background:
-    radial-gradient(circle at 50% 3.5px, #f6f7f7 0, #c8cacc .9px, #8c8f92 2.1px, #55595c 2.8px, transparent 3.1px) 0 0 / 6px 7px repeat-y,
-    linear-gradient(90deg, transparent 2.5px, #7d8184 2.5px 3.5px, transparent 3.5px);
-}
+.medaglietta--sx { left: -8px; transform: rotate(5deg); --giro: 2deg; animation-duration: 4.9s; }
+.medaglietta--dx { left: 9px; top: 4px; transform: rotate(-3deg); --giro: -1deg; animation-delay: -2.3s; }
+.medaglietta__catena { width: 16px; height: 44px; margin-bottom: calc(var(--largh) * -.08); background: url("../img/catenella.svg") center / 100% 100% no-repeat; }
 .medaglietta img { display: block; width: 100%; height: auto; rotate: var(--giro); transform-origin: 50% 4%; }
 @keyframes dondola { from { rotate: -2deg; } to { rotate: 2deg; } }
 @media (prefers-reduced-motion: reduce) { .medaglietta { animation: none !important; } }
-/* nel programma della giornata: le due medagliette appese al pallino delle 11:00 (il rito), aperte a ventaglio sulla linea */
-.medagliette--rito { left: calc(var(--col-ora) + 18px + var(--punto) / 2); right: auto; top: 31px; width: 0; --largh: clamp(28px, 7.5vw, 36px); --catena-sx: 30px; --catena-dx: 36px; }
-.medagliette--rito .medaglietta { left: 0; }
-.medagliette--rito .medaglietta--sx { transform: rotate(13deg); --giro: 4deg; }
-.medagliette--rito .medaglietta--dx { transform: rotate(-11deg); --giro: -4deg; }
 .timeline__voce--medagliette { padding-bottom: 92px; }   /* spazio per le medagliette prima dell'aperitivo */
-@media (max-width: 759px) { .medagliette--rito { left: calc(var(--col-ora) + 12px + var(--punto) / 2); } }
+/* le medagliette si toccano: col dito sopra dondolano di più, toccate si avvicinano (medagliette.js) */
+.medagliette--leggibili .medaglietta { pointer-events: auto; cursor: zoom-in; padding: 0; border: 0; background: none; font: inherit; -webkit-tap-highlight-color: transparent; }
+.medagliette--leggibili .medaglietta:hover { animation-name: dondola-forte; animation-duration: 1.6s; }
+.medagliette--leggibili .medaglietta:focus-visible { outline: 2px solid var(--vivo); outline-offset: 4px; border-radius: 6px; }
+.medaglietta.is-via img { visibility: hidden; }   /* è "in mano": resta solo la catenella */
+@keyframes dondola-forte { from { rotate: -7deg; } to { rotate: 7deg; } }
+.medaglia-vicina { position: fixed; inset: 0; z-index: 130; display: grid; place-items: center; cursor: zoom-out; background: rgb(24 18 12 / 0); transition: background .5s ease; }
+.medaglia-vicina.is-aperta { background: rgb(24 18 12 / .62); }
+.medaglia-vicina__foto { grid-area: 1 / 1; height: auto; max-width: none; filter: drop-shadow(0 18px 30px rgb(0 0 0 / .45)); will-change: transform; }
+.medaglia-vicina__chiudi {
+  position: fixed; top: 14px; right: 14px; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  background: rgb(255 255 255 / .14); color: #fff; font-size: 2rem; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .4s ease .2s, background .2s;
+}
+.medaglia-vicina.is-aperta .medaglia-vicina__chiudi { opacity: 1; }
+.medaglia-vicina__chiudi:hover { background: rgb(255 255 255 / .28); }
+.medaglia-vicina__chiudi:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .medagliette--leggibili .medaglietta:hover { animation: none; } }
 
 /* ===== Storia: il rullino delle nostre foto, da scorrere in orizzontale ===== */
 .storia { display: grid; justify-items: center; }
