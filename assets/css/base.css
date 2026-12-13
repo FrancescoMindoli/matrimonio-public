@@ -30,25 +30,14 @@
   --f-serif: "Cormorant Garamond", Georgia, serif;
 }
 
-/* Tema OCRA: giallo sabbia, più caldo e chiaro della sabbia principale (non senape) */
-:root[data-tema="ocra"] {
-  --bg: #e7d3a6;          --bg-rgb: 231 211 166;
-  --bg-alt: #ddc593;
-  --carta: #f2e5c6;
-  --polaroid: #f7ecd3;
-  --accento: #93591f;
+/* Tema SABBIA CALDA: a metà tra la sabbia e l'ocra di prima, un po' più calda della sabbia ma meno gialla */
+:root[data-tema="calda"] {
+  --bg: #e2d2b4;          --bg-rgb: 226 210 180;
+  --bg-alt: #d8c6a3;
+  --carta: #eee2c9;
+  --polaroid: #f5ebd6;
+  --accento: #975d22;
   --linea: #a9823a;       --linea-rgb: 169 130 58;
-  --deco-opacita: .8;
-}
-
-/* Tema GIALLO: sabbia dorata, ancora più gialla dell'ocra (sabbia al sole, non senape) */
-:root[data-tema="giallo"] {
-  --bg: #efdc9f;          --bg-rgb: 239 220 159;
-  --bg-alt: #e6cf86;
-  --carta: #f7ebbf;
-  --polaroid: #faf0cf;
-  --accento: #8d5a16;
-  --linea: #a88430;       --linea-rgb: 168 132 48;
   --deco-opacita: .8;
 }
 
@@ -173,7 +162,7 @@ h1, h2, h3, p { margin: 0; }
 .ic--rito1  { --y: 53.98%; --dx: .2%; }  .ic--rito2  { --y: 55.88%; --dx: .1%; }
 .ic--alle   { --y: 61.63%; --dx: .49%; }
 /* come in 0150: "ALLE" alto quanto le righe in maiuscoletto sopra, l'ora con cifre maiuscole un po' più grandi */
-.ic--alle b { font-weight: 600; font-size: 1.3em; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; letter-spacing: .06em; }
+.ic--alle b { font-weight: inherit; font-size: 1em; letter-spacing: inherit; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }   /* l'orario come le altre parole, non in grassetto (richiesta di Valeria) */
 .ic--seg1   { --y: 65.99%; --dx: .49%; }  .ic--seg2   { --y: 67.96%; --dx: .2%; }
 .ic--frase1 { --y: 92.65%; }  .ic--frase2 { --y: 95.0%; }
 /* numero di giocatore (= ID d'invito): piccolo, in un angolo, senza spiegazioni */
@@ -272,7 +261,7 @@ h1, h2, h3, p { margin: 0; }
   .luogo { grid-template-columns: 1fr 1fr; gap: 32px; }
 }
 
-/* ===== Le medagliette: il simbolo di Francesco e Valeria, appese dall'alto ai due lati (sulla busta e sopra "Tredici stagioni") ===== */
+/* ===== Le medagliette: il simbolo di Francesco e Valeria, appese dall'alto ai due lati sulla busta, e al pallino delle 11:00 nel programma ===== */
 .medagliette {
   --dist: min(40vw, 340px);            /* distanza dal centro della pagina */
   --largh: clamp(38px, 10vw, 56px);   /* larghezza della piastrina */
@@ -295,8 +284,13 @@ h1, h2, h3, p { margin: 0; }
 .medaglietta img { display: block; width: 100%; height: auto; rotate: var(--giro); transform-origin: 50% 4%; }
 @keyframes dondola { from { rotate: -2deg; } to { rotate: 2deg; } }
 @media (prefers-reduced-motion: reduce) { .medaglietta { animation: none !important; } }
-/* sopra "Tredici stagioni": le catenelle scendono da sotto il menu, le piastrine stanno ai lati del titolo */
-#storia .medagliette { --catena-sx: calc(var(--nav-h) + 10px); --catena-dx: calc(var(--nav-h) + 34px); }
+/* nel programma della giornata: le due medagliette appese al pallino delle 11:00 (il rito), aperte a ventaglio sulla linea */
+.medagliette--rito { left: calc(var(--col-ora) + 18px + var(--punto) / 2); right: auto; top: 31px; width: 0; --largh: clamp(28px, 7.5vw, 36px); --catena-sx: 30px; --catena-dx: 36px; }
+.medagliette--rito .medaglietta { left: 0; }
+.medagliette--rito .medaglietta--sx { transform: rotate(13deg); --giro: 4deg; }
+.medagliette--rito .medaglietta--dx { transform: rotate(-11deg); --giro: -4deg; }
+.timeline__voce--medagliette { padding-bottom: 92px; }   /* spazio per le medagliette prima dell'aperitivo */
+@media (max-width: 759px) { .medagliette--rito { left: calc(var(--col-ora) + 12px + var(--punto) / 2); } }
 
 /* ===== Storia: il rullino delle nostre foto, da scorrere in orizzontale ===== */
 .storia { display: grid; justify-items: center; }
@@ -479,7 +473,7 @@ h1, h2, h3, p { margin: 0; }
 .anteprima { position: fixed; left: 8px; bottom: 8px; z-index: 60; font: 600 12px/1 system-ui, sans-serif; background: rgb(var(--sh) / .9); color: #fff; padding: 8px 12px; border-radius: 999px; }
 .anteprima a { color: #fff; text-decoration: none; }
 
-/* ===== Selettore tema (sabbia / ocra) ===== */
+/* ===== Selettore tema (sabbia / sabbia calda) ===== */
 .tema { display: flex; align-items: center; gap: 8px; }
 .tema__label { display: none; font-family: var(--f-caps); letter-spacing: .18em; text-transform: uppercase; font-size: .8rem; color: var(--label); }
 .tema button {
@@ -490,8 +484,7 @@ h1, h2, h3, p { margin: 0; }
 .tema button[aria-pressed="true"] { outline: 2px solid var(--vivo); outline-offset: 2px; }
 .tema button:focus-visible { outline: 2px solid var(--vivo); outline-offset: 3px; }
 .tema button[data-tema="medio"]  { --sw: linear-gradient(135deg, #ddd0bd 50%, #b9835a 50%); }
-.tema button[data-tema="ocra"]   { --sw: linear-gradient(135deg, #e7d3a6 50%, #c4974a 50%); }
-.tema button[data-tema="giallo"] { --sw: linear-gradient(135deg, #efdc9f 50%, #c99a2e 50%); }
+.tema button[data-tema="calda"]  { --sw: linear-gradient(135deg, #e2d2b4 50%, #bf8d52 50%); }
 .tema--stage { position: fixed; top: 14px; right: 14px; z-index: 120; padding: 6px 10px; border-radius: 999px; background: rgb(var(--bg-rgb) / .8); border: 1px solid rgb(var(--linea-rgb) / .4); }
 .tema--stage .tema__label { display: block; }
 @media (min-width: 760px) {

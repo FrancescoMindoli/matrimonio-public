@@ -6,10 +6,10 @@
   // nel form → ⋮ → "Ottieni link precompilato", compila i due campi, copia il link e prendi i due "entry.…"
   var FORM = { url: 'https://docs.google.com/forms/d/1Jdj8ftyOJkd56ZJkbd_2I8ksS0ZXs066I9ru7IHeKyQ/viewform', campoNome: '', campoId: '' };
 
-  // ---- Tema: sabbia (predefinito) / ocra / giallo --------------------------------
-  var TEMI = [['medio', 'Tema sabbia'], ['ocra', 'Tema ocra'], ['giallo', 'Tema giallo']];
+  // ---- Tema: sabbia (predefinito) / sabbia calda ----------------------------------
+  var TEMI = [['medio', 'Tema sabbia'], ['calda', 'Tema sabbia calda']];
   var root = document.documentElement;
-  function temaCorrente() { var t = root.getAttribute('data-tema'); return t === 'ocra' || t === 'giallo' ? t : 'medio'; }
+  function temaCorrente() { var t = root.getAttribute('data-tema'); return t === 'calda' ? t : 'medio'; }
   function applicaTema(t) {
     if (t === 'medio') root.removeAttribute('data-tema'); else root.setAttribute('data-tema', t);
     try { localStorage.setItem('tema', t); } catch (e) {}

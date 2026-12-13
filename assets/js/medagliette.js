@@ -1,4 +1,4 @@
-// Le medagliette sulla busta: toccandone una si stacca dalla catenella, si avvicina e gira in orizzontale,
+// Le medagliette (sulla busta e nel programma, alle 11:00): toccandone una si stacca dalla catenella, si avvicina e gira in orizzontale,
 // così si legge la frase incisa. Un altro tocco (o Esc) la rimanda al suo posto.
 (function () {
   var FRASE = 'Sei la ragione più profonda di ogni mio gesto. 19-06-14';
@@ -35,6 +35,8 @@
     var dx = r.left + r.width / 2 - window.innerWidth / 2, dy = r.top + r.height / 2 - window.innerHeight / 2;
     var s = img.offsetWidth / a.largh;
     var giro = parseFloat(getComputedStyle(tasto).getPropertyValue('--giro')) || 0;
+    var m = /matrix\(([^,]+),([^,]+)/.exec(getComputedStyle(tasto).transform);   // nel programma sono anche aperte a ventaglio
+    if (m) giro += Math.atan2(parseFloat(m[2]), parseFloat(m[1])) * 180 / Math.PI;
     copia.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ') rotate(' + giro + 'deg)';
     void copia.offsetWidth;
     tasto.classList.add('is-via');
@@ -64,4 +66,5 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') rimetti(); });
   window.addEventListener('resize', rimetti);
+  window.addEventListener('scroll', rimetti, { passive: true });   // nel programma la pagina scorre: torna al suo posto
 })();
