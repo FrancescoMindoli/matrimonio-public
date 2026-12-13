@@ -18,6 +18,26 @@ body.bloccato { overflow: hidden; height: 100svh; }
 /* sopra la busta: lo stesso simbolo dei nomi tra i fiori del footer */
 .stage__nomi { width: min(70vw, 340px); filter: var(--img-filter); transition: opacity .6s; }
 .stage__hint { font-family: var(--f-caps); letter-spacing: .22em; text-transform: uppercase; font-size: .9rem; color: var(--label); animation: pulsa 2.2s ease-in-out infinite; transition: opacity .3s; }
+/* le medagliette sulla busta: catenelle dal bordo in alto (sotto il selettore del tema), spariscono quando la busta si apre */
+.stage .medagliette { --catena-sx: clamp(80px, 14svh, 170px); --catena-dx: calc(var(--catena-sx) + 26px); z-index: 0; transition: opacity .7s ease; }
+.stage.uscita .medagliette { opacity: 0; }
+/* sulla busta le medagliette si toccano: col dito sopra dondolano di più, toccate si avvicinano (medagliette.js) */
+.medagliette--leggibili .medaglietta { pointer-events: auto; cursor: zoom-in; padding: 0; border: 0; background: none; font: inherit; -webkit-tap-highlight-color: transparent; }
+.medagliette--leggibili .medaglietta:hover { animation-name: dondola-forte; animation-duration: 1.6s; }
+.medagliette--leggibili .medaglietta:focus-visible { outline: 2px solid var(--vivo); outline-offset: 4px; border-radius: 6px; }
+.medaglietta.is-via img { visibility: hidden; }   /* è "in mano": resta solo la catenella */
+@keyframes dondola-forte { from { rotate: -7deg; } to { rotate: 7deg; } }
+.medaglia-vicina { position: fixed; inset: 0; z-index: 130; display: grid; place-items: center; cursor: zoom-out; background: rgb(24 18 12 / 0); transition: background .5s ease; }
+.medaglia-vicina.is-aperta { background: rgb(24 18 12 / .62); }
+.medaglia-vicina__foto { grid-area: 1 / 1; height: auto; max-width: none; filter: drop-shadow(0 18px 30px rgb(0 0 0 / .45)); will-change: transform; }
+.medaglia-vicina__chiudi {
+  position: fixed; top: 14px; right: 14px; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  background: rgb(255 255 255 / .14); color: #fff; font-size: 2rem; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .4s ease .2s, background .2s;
+}
+.medaglia-vicina.is-aperta .medaglia-vicina__chiudi { opacity: 1; }
+.medaglia-vicina__chiudi:hover { background: rgb(255 255 255 / .28); }
+.medaglia-vicina__chiudi:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .medagliette--leggibili .medaglietta:hover { animation: none; } }
 @keyframes pulsa { 50% { opacity: .45; } }
 
 /* ---------- Busta ---------- */

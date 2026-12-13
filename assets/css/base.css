@@ -272,6 +272,32 @@ h1, h2, h3, p { margin: 0; }
   .luogo { grid-template-columns: 1fr 1fr; gap: 32px; }
 }
 
+/* ===== Le medagliette: il simbolo di Francesco e Valeria, appese dall'alto ai due lati (sulla busta e sopra "Tredici stagioni") ===== */
+.medagliette {
+  --dist: min(40vw, 340px);            /* distanza dal centro della pagina */
+  --largh: clamp(38px, 10vw, 56px);   /* larghezza della piastrina */
+  position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 2; pointer-events: none;
+}
+.medaglietta {
+  position: absolute; top: 0; width: var(--largh); display: flex; flex-direction: column; align-items: center;
+  translate: -50% 0; transform-origin: 50% 0; animation: dondola 5.6s ease-in-out infinite alternate;
+  filter: drop-shadow(2px 5px 4px rgb(var(--sh) / .28));
+}
+.medaglietta--sx { left: calc(50% - var(--dist)); --catena: var(--catena-sx, 120px); --giro: 7deg; animation-duration: 4.9s; }
+.medaglietta--dx { left: calc(50% + var(--dist)); --catena: var(--catena-dx, 146px); --giro: -5deg; animation-delay: -2.3s; }
+/* catenella a pallini, finisce dentro l'anellino in cima alla piastrina */
+.medaglietta__catena {
+  width: 6px; height: var(--catena); margin-bottom: calc(var(--largh) * -.08);
+  background:
+    radial-gradient(circle at 50% 3.5px, #f6f7f7 0, #c8cacc .9px, #8c8f92 2.1px, #55595c 2.8px, transparent 3.1px) 0 0 / 6px 7px repeat-y,
+    linear-gradient(90deg, transparent 2.5px, #7d8184 2.5px 3.5px, transparent 3.5px);
+}
+.medaglietta img { display: block; width: 100%; height: auto; rotate: var(--giro); transform-origin: 50% 4%; }
+@keyframes dondola { from { rotate: -2deg; } to { rotate: 2deg; } }
+@media (prefers-reduced-motion: reduce) { .medaglietta { animation: none !important; } }
+/* sopra "Tredici stagioni": le catenelle scendono da sotto il menu, le piastrine stanno ai lati del titolo */
+#storia .medagliette { --catena-sx: calc(var(--nav-h) + 10px); --catena-dx: calc(var(--nav-h) + 34px); }
+
 /* ===== Storia: il rullino delle nostre foto, da scorrere in orizzontale ===== */
 .storia { display: grid; justify-items: center; }
 .storia .titolo--centro { margin-bottom: 18px; }

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 60 106" width="60" height="106">
+  <!-- la medaglietta di Francesco e Valeria: acciaio lucido, frase stampata in rilievo, in verticale come sull'originale -->
+  <defs>
+    <!-- acciaio a specchio: bande chiare e scure in diagonale -->
+    <linearGradient id="acciaio" x1="0" y1="0" x2="1" y2=".55">
+      <stop offset="0" stop-color="#d7dbde"/>
+      <stop offset=".18" stop-color="#7c8389"/>
+      <stop offset=".34" stop-color="#2f3439"/>
+      <stop offset=".5" stop-color="#9aa1a7"/>
+      <stop offset=".62" stop-color="#e4e7e9"/>
+      <stop offset=".78" stop-color="#5d646a"/>
+      <stop offset="1" stop-color="#262a2e"/>
+    </linearGradient>
+    <linearGradient id="bordo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3f5f6"/>
+      <stop offset=".45" stop-color="#8b9298"/>
+      <stop offset=".7" stop-color="#dfe3e5"/>
+      <stop offset="1" stop-color="#3a3f44"/>
+    </linearGradient>
+    <linearGradient id="lettere" x1="0" y1="0" x2="1" y2=".55">
+      <stop offset="0" stop-color="#eef1f2"/>
+      <stop offset=".34" stop-color="#5b6268"/>
+      <stop offset=".62" stop-color="#f2f4f5"/>
+      <stop offset="1" stop-color="#4a5056"/>
+    </linearGradient>
+    <linearGradient id="anello" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0f2f3"/>
+      <stop offset="1" stop-color="#4f555a"/>
+    </linearGradient>
+    <mask id="foro">
+      <rect width="60" height="106" fill="#fff"/>
+      <circle cx="30" cy="21" r="3.4" fill="#000"/>
+    </mask>
+    <!-- "Sei la ragione più profonda di ogni mio gesto — 19-06-14": ruotata di 90°, la prima riga è quella più a destra -->
+    <g id="frase" font-family="Consolas, Menlo, 'DejaVu Sans Mono', 'Courier New', monospace" font-weight="700" font-size="7" letter-spacing=".05" transform="translate(30 30) rotate(90)">
+      <text x="0" y="-14">SEI LA RAGIONE</text>
+      <text x="0" y="-6.6">PIÙ PROFONDA</text>
+      <text x="0" y=".8">DI OGNI MIO</text>
+      <text x="0" y="8.2">GESTO</text>
+      <text x="8" y="15.6">19-06-14</text>
+    </g>
+  </defs>
+  <g mask="url(#foro)">
+    <rect x="3" y="12" width="54" height="92" rx="11" fill="url(#acciaio)"/>
+    <!-- bordo arrotolato -->
+    <rect x="3.8" y="12.8" width="52.4" height="90.4" rx="10.4" fill="none" stroke="url(#bordo)" stroke-width="1.6"/>
+    <rect x="6.6" y="15.6" width="46.8" height="84.8" rx="8.2" fill="none" stroke="#1f2327" stroke-opacity=".55" stroke-width=".7"/>
+    <rect x="7.3" y="16.3" width="46.8" height="84.8" rx="8.2" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".5"/>
+    <!-- lettere in rilievo: ombra, luce, poi la lettera -->
+    <use xlink:href="#frase" href="#frase" fill="#14171a" fill-opacity=".7" transform="translate(.45 .45)"/>
+    <use xlink:href="#frase" href="#frase" fill="#fff" fill-opacity=".55" transform="translate(-.3 -.3)"/>
+    <use xlink:href="#frase" href="#frase" fill="url(#lettere)"/>
+    <!-- graffi d'uso -->
+    <g stroke="#fff" stroke-linecap="round" fill="none" stroke-opacity=".35" stroke-width=".3">
+      <path d="M12 44 l14 -4"/><path d="M30 70 l15 6"/><path d="M40 92 l9 -8"/><path d="M11 88 l9 3"/><path d="M36 33 l6 5"/>
+    </g>
+    <!-- un'ammaccatura in basso a sinistra, come sull'originale -->
+    <path d="M6 88 q2 3 1 7" stroke="#fff" stroke-opacity=".5" stroke-width=".6" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- bordino del foro -->
+  <circle cx="30" cy="21" r="3.9" fill="none" stroke="url(#bordo)" stroke-width="1"/>
+  <!-- anellino che lega la medaglietta alla catenella -->
+  <ellipse cx="30" cy="13.5" rx="3.6" ry="9" fill="none" stroke="url(#anello)" stroke-width="1.7"/>
+</svg>
