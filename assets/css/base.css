@@ -32,12 +32,12 @@
 
 /* Tema SABBIA CALDA: a metà tra la sabbia e l'ocra di prima, un po' più calda della sabbia ma meno gialla */
 :root[data-tema="calda"] {
-  --bg: #e2d2b4;          --bg-rgb: 226 210 180;
-  --bg-alt: #d8c6a3;
-  --carta: #eee2c9;
-  --polaroid: #f5ebd6;
-  --accento: #975d22;
-  --linea: #a9823a;       --linea-rgb: 169 130 58;
+  --bg: #e0d1b9;          --bg-rgb: 224 209 185;
+  --bg-alt: #d5c4a8;
+  --carta: #ede0ca;
+  --polaroid: #f5ebd8;
+  --accento: #9a5e23;
+  --linea: #a98139;       --linea-rgb: 169 129 57;
   --deco-opacita: .8;
 }
 
@@ -262,33 +262,28 @@ h1, h2, h3, p { margin: 0; }
 }
 
 /* ===== Le medagliette: il simbolo di Francesco e Valeria, dipinte ad acquerello e appese al pallino delle 11:00 (il rito) nel programma ===== */
-/* il contenitore sta sul centro del pallino, largo zero: tutto si posiziona rispetto alla linea del tempo */
-.medagliette {
-  --largh: clamp(26px, 7vw, 34px);   /* larghezza della piastrina */
-  position: absolute; top: 31px; left: calc(var(--col-ora) + 18px + var(--punto) / 2); width: 0; height: 0; z-index: 2; pointer-events: none;
-}
+/* il contenitore sta sul centro del pallino, largo zero: tutto si posiziona in px rispetto al centro del pallino */
+.medagliette { position: absolute; top: calc(15px + var(--punto) / 2); left: calc(var(--col-ora) + 18px + var(--punto) / 2); width: 0; height: 0; z-index: 2; pointer-events: none; }
 @media (max-width: 759px) { .medagliette { left: calc(var(--col-ora) + 12px + var(--punto) / 2); } }
-/* dietro: macchia pesca e rametti ad acquerello ai due lati della linea */
-.medagliette__rametti { position: absolute; top: -10px; left: 0; width: calc(var(--largh) * 4.1); max-width: none; height: auto; translate: -50% 0; }
-/* ogni medaglietta: catenella a due fili che scende dal pallino, poi la piastrina; dondola appesa al pallino */
-.medaglietta {
-  position: absolute; top: 0; width: var(--largh); display: flex; flex-direction: column; align-items: center;
-  translate: -50% 0; transform-origin: 50% 0; animation: dondola 5.6s ease-in-out infinite alternate;
-  filter: drop-shadow(1px 4px 3px rgb(var(--sh) / .25));
-}
-.medaglietta--sx { left: -8px; transform: rotate(5deg); --giro: 2deg; animation-duration: 4.9s; }
-.medaglietta--dx { left: 9px; top: 4px; transform: rotate(-3deg); --giro: -1deg; animation-delay: -2.3s; }
-.medaglietta__catena { width: 16px; height: 44px; margin-bottom: calc(var(--largh) * -.08); background: url("../img/catenella.svg") center / 100% 100% no-repeat; }
-.medaglietta img { display: block; width: 100%; height: auto; rotate: var(--giro); transform-origin: 50% 4%; }
+/* dietro: rametti e fiorellini ad acquerello ai due lati della linea */
+.medagliette__rametti { position: absolute; top: 0; left: -60px; width: 120px; max-width: none; height: auto; }
+/* catenelle e medagliette dondolano insieme, appese al pallino */
+.medagliette__appese { position: absolute; top: 0; left: 0; width: 0; height: 0; transform-origin: 0 0; animation: dondola 5.6s ease-in-out infinite alternate; filter: drop-shadow(1px 3px 2px rgb(var(--sh) / .22)); }
+.medagliette__catene { position: absolute; top: -2px; left: -20px; width: 40px; max-width: none; height: auto; }
+/* la catenella passa nell'anellino della piastrina, 2.7px sotto il bordo alto: lì è il perno */
+.medaglietta { position: absolute; width: 30px; translate: -50% 0; transform-origin: 50% 2.7px; }
+.medaglietta--sx { left: -12px; top: 35.3px; transform: rotate(5deg); }
+.medaglietta--dx { left: 11px; top: 41.3px; transform: rotate(-4deg); }
+.medaglietta img { display: block; width: 100%; height: auto; }
 @keyframes dondola { from { rotate: -2deg; } to { rotate: 2deg; } }
-@media (prefers-reduced-motion: reduce) { .medaglietta { animation: none !important; } }
-.timeline__voce--medagliette { padding-bottom: 92px; }   /* spazio per le medagliette prima dell'aperitivo */
+@media (prefers-reduced-motion: reduce) { .medagliette__appese, .medaglietta { animation: none !important; } }
+.timeline__voce--medagliette { min-height: 124px; }   /* le medagliette finiscono giusto prima dell'aperitivo */
 /* le medagliette si toccano: col dito sopra dondolano di più, toccate si avvicinano (medagliette.js) */
 .medagliette--leggibili .medaglietta { pointer-events: auto; cursor: zoom-in; padding: 0; border: 0; background: none; font: inherit; -webkit-tap-highlight-color: transparent; }
-.medagliette--leggibili .medaglietta:hover { animation-name: dondola-forte; animation-duration: 1.6s; }
+.medagliette--leggibili .medaglietta:hover { animation: dondola-forte 1.6s ease-in-out infinite alternate; }
 .medagliette--leggibili .medaglietta:focus-visible { outline: 2px solid var(--vivo); outline-offset: 4px; border-radius: 6px; }
 .medaglietta.is-via img { visibility: hidden; }   /* è "in mano": resta solo la catenella */
-@keyframes dondola-forte { from { rotate: -7deg; } to { rotate: 7deg; } }
+@keyframes dondola-forte { from { rotate: -6deg; } to { rotate: 6deg; } }
 .medaglia-vicina { position: fixed; inset: 0; z-index: 130; display: grid; place-items: center; cursor: zoom-out; background: rgb(24 18 12 / 0); transition: background .5s ease; }
 .medaglia-vicina.is-aperta { background: rgb(24 18 12 / .62); }
 .medaglia-vicina__foto { grid-area: 1 / 1; height: auto; max-width: none; filter: drop-shadow(0 18px 30px rgb(0 0 0 / .45)); will-change: transform; }
@@ -493,7 +488,7 @@ h1, h2, h3, p { margin: 0; }
 .tema button[aria-pressed="true"] { outline: 2px solid var(--vivo); outline-offset: 2px; }
 .tema button:focus-visible { outline: 2px solid var(--vivo); outline-offset: 3px; }
 .tema button[data-tema="medio"]  { --sw: linear-gradient(135deg, #ddd0bd 50%, #b9835a 50%); }
-.tema button[data-tema="calda"]  { --sw: linear-gradient(135deg, #e2d2b4 50%, #bf8d52 50%); }
+.tema button[data-tema="calda"]  { --sw: linear-gradient(135deg, #e0d1b9 50%, #bf8f5c 50%); }
 .tema--stage { position: fixed; top: 14px; right: 14px; z-index: 120; padding: 6px 10px; border-radius: 999px; background: rgb(var(--bg-rgb) / .8); border: 1px solid rgb(var(--linea-rgb) / .4); }
 .tema--stage .tema__label { display: block; }
 @media (min-width: 760px) {

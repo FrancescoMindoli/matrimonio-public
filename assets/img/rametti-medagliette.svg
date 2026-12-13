@@ -1,91 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" width="100" height="120">
-  <!-- dietro le medagliette: una macchia pesca sfumata e due rametti ad acquerello,
-       foglie azzurro-grigie a sinistra, foglie azzurre e boccioli pesca a destra. La linea del tempo passa a x=50. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 120 115" width="120" height="115">
+  <!-- dietro le medagliette: rametti ad acquerello ai due lati della linea del tempo (x=0) e fiorellini pesca.
+       Foglie azzurro-grigie a sinistra, azzurre a destra. Generato da appese.py -->
   <defs>
-    <filter id="acquerello" x="-15%" y="-15%" width="130%" height="130%">
-      <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="8" result="r"/>
-      <feDisplacementMap in="SourceGraphic" in2="r" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feGaussianBlur in="d" stdDeviation=".3"/>
+    <filter id="acquerello" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="2" seed="8" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale=".9" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-    <filter id="macchia" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
-    <!-- foglia a punta, lunga 10, con la base nell'origine -->
-    <path id="foglia" d="M0 0 C3 -2.6 7 -2.4 10 0 C7 2.4 3 2.6 0 0 Z"/>
-    <path id="nervatura" d="M.6 0 L9 0"/>
-    <g id="fiorellino">
-      <circle cx="0" cy="-1.7" r="1.5"/><circle cx="1.6" cy="-.5" r="1.5"/><circle cx="1" cy="1.4" r="1.5"/>
-      <circle cx="-1" cy="1.4" r="1.5"/><circle cx="-1.6" cy="-.5" r="1.5"/>
-    </g>
+    <path id="foglia" d="M0 0 C3 -2.7 7.5 -2.5 11 0 C7.5 2.5 3 2.7 0 0 Z"/>
+    <path id="nervatura" d="M.6 0 C4 -.3 7 -.2 10 0" fill="none"/>
+    <g id="petali"><path d="M0 0 C-2.6 -1.2 -2.9 -4.6 -1.2 -5.6 C-.5 -6 0 -5.4 0 -5.2 C0 -5.4 .5 -6 1.2 -5.6 C2.9 -4.6 2.6 -1.2 0 0 Z" transform="rotate(0)"/><path d="M0 0 C-2.6 -1.2 -2.9 -4.6 -1.2 -5.6 C-.5 -6 0 -5.4 0 -5.2 C0 -5.4 .5 -6 1.2 -5.6 C2.9 -4.6 2.6 -1.2 0 0 Z" transform="rotate(72)"/><path d="M0 0 C-2.6 -1.2 -2.9 -4.6 -1.2 -5.6 C-.5 -6 0 -5.4 0 -5.2 C0 -5.4 .5 -6 1.2 -5.6 C2.9 -4.6 2.6 -1.2 0 0 Z" transform="rotate(144)"/><path d="M0 0 C-2.6 -1.2 -2.9 -4.6 -1.2 -5.6 C-.5 -6 0 -5.4 0 -5.2 C0 -5.4 .5 -6 1.2 -5.6 C2.9 -4.6 2.6 -1.2 0 0 Z" transform="rotate(216)"/><path d="M0 0 C-2.6 -1.2 -2.9 -4.6 -1.2 -5.6 C-.5 -6 0 -5.4 0 -5.2 C0 -5.4 .5 -6 1.2 -5.6 C2.9 -4.6 2.6 -1.2 0 0 Z" transform="rotate(288)"/></g>
   </defs>
-
-  <!-- macchia pesca dietro le piastrine -->
-  <ellipse cx="50" cy="74" rx="24" ry="26" fill="#f4b88f" fill-opacity=".38" filter="url(#macchia)"/>
-  <ellipse cx="38" cy="96" rx="10" ry="6" fill="#f2a77a" fill-opacity=".25" filter="url(#macchia)"/>
-
-  <g filter="url(#acquerello)">
-    <!-- rametto di sinistra: foglie azzurro-grigie -->
-    <path d="M40 44 C30 58 22 76 12 104" stroke="#8b9aa6" stroke-width=".8" fill="none" stroke-linecap="round"/>
-    <path d="M36 30 C30 24 24 18 18 8" stroke="#8b9aa6" stroke-width=".7" fill="none" stroke-linecap="round"/>
-    <g fill="#8fa6c2" fill-opacity=".78">
-      <use href="#foglia" transform="translate(36 50) rotate(-160) scale(.95)"/>
-      <use href="#foglia" transform="translate(32 57) rotate(-25) scale(.9)"/>
-      <use href="#foglia" transform="translate(27 66) rotate(-165) scale(1.05)"/>
-      <use href="#foglia" transform="translate(24 74) rotate(-35) scale(.85)"/>
-      <use href="#foglia" transform="translate(20 84) rotate(-170) scale(.95)"/>
-      <use href="#foglia" transform="translate(16 93) rotate(-40) scale(.8)"/>
-      <use href="#foglia" transform="translate(12 104) rotate(-115) scale(.85)"/>
-      <use href="#foglia" transform="translate(33 26) rotate(-200) scale(.8)"/>
-      <use href="#foglia" transform="translate(26 18) rotate(-70) scale(.85)"/>
-      <use href="#foglia" transform="translate(20 11) rotate(-215) scale(.75)"/>
-      <use href="#foglia" transform="translate(18 8) rotate(-100) scale(.7)"/>
-      <use href="#foglia" transform="translate(38 47) rotate(-95) scale(.8)"/>
-      <use href="#foglia" transform="translate(29 61) rotate(-200) scale(.85)"/>
-      <use href="#foglia" transform="translate(22 79) rotate(-205) scale(.9)"/>
-      <use href="#foglia" transform="translate(18 88) rotate(-75) scale(.85)"/>
-      <use href="#foglia" transform="translate(14 99) rotate(-190) scale(.8)"/>
-      <use href="#foglia" transform="translate(30 22) rotate(-30) scale(.75)"/>
+  <g filter="url(#acquerello)" stroke-linecap="round">
+    <!-- rametto di sinistra -->
+    <path d="M-18 18 C-28 40 -38 70 -50 106" stroke="#7f8f88" stroke-width=".8" fill="none"/>
+    <use href="#foglia" transform="translate(-20 20) rotate(-150) scale(0.9)" fill="#8fa7c4" fill-opacity=".8" stroke="#55708f" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(-20 20) rotate(-150) scale(0.9)" stroke="#55708f" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(-23 26) rotate(-40) scale(0.85)" fill="#8fa7c4" fill-opacity=".8" stroke="#55708f" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(-23 26) rotate(-40) scale(0.85)" stroke="#55708f" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(-27 34) rotate(-160) scale(1)" fill="#8fa7c4" fill-opacity=".8" stroke="#55708f" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(-27 34) rotate(-160) scale(1)" stroke="#55708f" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(-30 42) rotate(-35) scale(0.95)" fill="#8fa7c4" fill-opacity=".8" stroke="#55708f" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(-30 42) rotate(-35) scale(0.95)" stroke="#55708f" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(-34 51) rotate(-165) scale(1.05)" fill="#8fa7c4" fill-opacity=".8" stroke="#55708f" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(-34 51) rotate(-165) scale(1.05)" stroke="#55708f" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(-36 60) rotate(-45) scale(0.9)" fill="#8fa7c4" fill-opacity=".8" stroke="#55708f" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(-36 60) rotate(-45) scale(0.9)" stroke="#55708f" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(-40 69) rotate(-170) scale(1)" fill="#8fa7c4" fill-opacity=".8" stroke="#55708f" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(-40 69) rotate(-170) scale(1)" stroke="#55708f" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(-42 78) rotate(-50) scale(0.85)" fill="#8fa7c4" fill-opacity=".8" stroke="#55708f" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(-42 78) rotate(-50) scale(0.85)" stroke="#55708f" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(-46 88) rotate(-175) scale(0.9)" fill="#8fa7c4" fill-opacity=".8" stroke="#55708f" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(-46 88) rotate(-175) scale(0.9)" stroke="#55708f" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(-47 97) rotate(-60) scale(0.8)" fill="#8fa7c4" fill-opacity=".8" stroke="#55708f" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(-47 97) rotate(-60) scale(0.8)" stroke="#55708f" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(-50 106) rotate(-110) scale(0.8)" fill="#8fa7c4" fill-opacity=".8" stroke="#55708f" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(-50 106) rotate(-110) scale(0.8)" stroke="#55708f" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(-25 30) rotate(-95) scale(0.75)" fill="#8fa7c4" fill-opacity=".8" stroke="#55708f" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(-25 30) rotate(-95) scale(0.75)" stroke="#55708f" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(-38 64) rotate(-110) scale(0.8)" fill="#8fa7c4" fill-opacity=".8" stroke="#55708f" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(-38 64) rotate(-110) scale(0.8)" stroke="#55708f" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(-44 92) rotate(-120) scale(0.75)" fill="#8fa7c4" fill-opacity=".8" stroke="#55708f" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(-44 92) rotate(-120) scale(0.75)" stroke="#55708f" stroke-opacity=".55" stroke-width=".3"/>
+    <!-- rametto di destra, sotto la frase -->
+    <path d="M19 58 C27 70 34 84 40 99" stroke="#7f8f88" stroke-width=".8" fill="none"/>
+    <path d="M27 74 C32 68 36 63 40 58" stroke="#7f8f88" stroke-width=".55" fill="none"/>
+    <path d="M-30 44 C-35 40 -38 36 -41 30" stroke="#7f8f88" stroke-width=".55" fill="none"/>
+    <use href="#foglia" transform="translate(21 62) rotate(-30) scale(0.9)" fill="#86a3cf" fill-opacity=".8" stroke="#4f6d9c" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(21 62) rotate(-30) scale(0.9)" stroke="#4f6d9c" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(24 68) rotate(200) scale(0.85)" fill="#86a3cf" fill-opacity=".8" stroke="#4f6d9c" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(24 68) rotate(200) scale(0.85)" stroke="#4f6d9c" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(28 75) rotate(-20) scale(1)" fill="#86a3cf" fill-opacity=".8" stroke="#4f6d9c" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(28 75) rotate(-20) scale(1)" stroke="#4f6d9c" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(31 82) rotate(205) scale(0.9)" fill="#86a3cf" fill-opacity=".8" stroke="#4f6d9c" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(31 82) rotate(205) scale(0.9)" stroke="#4f6d9c" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(35 89) rotate(-15) scale(0.95)" fill="#86a3cf" fill-opacity=".8" stroke="#4f6d9c" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(35 89) rotate(-15) scale(0.95)" stroke="#4f6d9c" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(37 93) rotate(210) scale(0.8)" fill="#86a3cf" fill-opacity=".8" stroke="#4f6d9c" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(37 93) rotate(210) scale(0.8)" stroke="#4f6d9c" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(40 98) rotate(-50) scale(0.7)" fill="#86a3cf" fill-opacity=".8" stroke="#4f6d9c" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(40 98) rotate(-50) scale(0.7)" stroke="#4f6d9c" stroke-opacity=".55" stroke-width=".3"/>
+    <use href="#foglia" transform="translate(26 71) rotate(-75) scale(0.7)" fill="#86a3cf" fill-opacity=".8" stroke="#4f6d9c" stroke-opacity=".5" stroke-width=".35"/>
+    <use href="#nervatura" transform="translate(26 71) rotate(-75) scale(0.7)" stroke="#4f6d9c" stroke-opacity=".55" stroke-width=".3"/>
+    <!-- fiorellini pesca, ben definiti -->
+    <g transform="translate(40 57) rotate(10) scale(1.25)">
+      <use href="#petali" fill="#f4b48d" fill-opacity=".92" stroke="#d27d52" stroke-opacity=".55" stroke-width=".35"/>
+      <use href="#petali" fill="#fbd8c0" fill-opacity=".7" transform="scale(.55)"/>
+      <circle r="1" fill="#c8693d"/><circle r=".45" cx=".3" cy="-.3" fill="#f6d39a"/>
     </g>
-    <g stroke="#5f7795" stroke-opacity=".45" stroke-width=".35" fill="none">
-      <use href="#nervatura" transform="translate(36 50) rotate(-160) scale(.95)"/>
-      <use href="#nervatura" transform="translate(27 66) rotate(-165) scale(1.05)"/>
-      <use href="#nervatura" transform="translate(20 84) rotate(-170) scale(.95)"/>
-      <use href="#nervatura" transform="translate(26 18) rotate(-70) scale(.85)"/>
+    <g transform="translate(-41 29) rotate(-15) scale(1.15)">
+      <use href="#petali" fill="#f4b48d" fill-opacity=".92" stroke="#d27d52" stroke-opacity=".55" stroke-width=".35"/>
+      <use href="#petali" fill="#fbd8c0" fill-opacity=".7" transform="scale(.55)"/>
+      <circle r="1" fill="#c8693d"/><circle r=".45" cx=".3" cy="-.3" fill="#f6d39a"/>
     </g>
-    <!-- un paio di foglie salvia per dare profondità -->
-    <g fill="#a9b79c" fill-opacity=".6">
-      <use href="#foglia" transform="translate(30 62) rotate(-140) scale(.7)"/>
-      <use href="#foglia" transform="translate(22 80) rotate(-60) scale(.7)"/>
+    <g transform="translate(-31 79) rotate(30) scale(1.0)">
+      <use href="#petali" fill="#f4b48d" fill-opacity=".92" stroke="#d27d52" stroke-opacity=".55" stroke-width=".35"/>
+      <use href="#petali" fill="#fbd8c0" fill-opacity=".7" transform="scale(.55)"/>
+      <circle r="1" fill="#c8693d"/><circle r=".45" cx=".3" cy="-.3" fill="#f6d39a"/>
     </g>
-
-    <!-- rametto di destra: foglie azzurre e boccioli pesca -->
-    <path d="M60 42 C70 56 78 72 90 100" stroke="#8b9aa6" stroke-width=".8" fill="none" stroke-linecap="round"/>
-    <g fill="#86a3cf" fill-opacity=".78">
-      <use href="#foglia" transform="translate(64 50) rotate(-20) scale(.95)"/>
-      <use href="#foglia" transform="translate(69 58) rotate(200) scale(.9)"/>
-      <use href="#foglia" transform="translate(74 67) rotate(-15) scale(1.05)"/>
-      <use href="#foglia" transform="translate(79 77) rotate(210) scale(.85)"/>
-      <use href="#foglia" transform="translate(83 86) rotate(-10) scale(.9)"/>
-      <use href="#foglia" transform="translate(88 96) rotate(215) scale(.8)"/>
-      <use href="#foglia" transform="translate(62 46) rotate(-80) scale(.8)"/>
-      <use href="#foglia" transform="translate(71 62) rotate(20) scale(.85)"/>
-      <use href="#foglia" transform="translate(77 72) rotate(-30) scale(.9)"/>
-      <use href="#foglia" transform="translate(81 81) rotate(195) scale(.85)"/>
-      <use href="#foglia" transform="translate(86 91) rotate(-25) scale(.8)"/>
+    <g transform="translate(30 92) rotate(-20) scale(0.85)">
+      <use href="#petali" fill="#f4b48d" fill-opacity=".92" stroke="#d27d52" stroke-opacity=".55" stroke-width=".35"/>
+      <use href="#petali" fill="#fbd8c0" fill-opacity=".7" transform="scale(.55)"/>
+      <circle r="1" fill="#c8693d"/><circle r=".45" cx=".3" cy="-.3" fill="#f6d39a"/>
     </g>
-    <g stroke="#5f7795" stroke-opacity=".45" stroke-width=".35" fill="none">
-      <use href="#nervatura" transform="translate(64 50) rotate(-20) scale(.95)"/>
-      <use href="#nervatura" transform="translate(74 67) rotate(-15) scale(1.05)"/>
-      <use href="#nervatura" transform="translate(83 86) rotate(-10) scale(.9)"/>
-    </g>
-    <!-- boccioli e fiorellini pesca -->
-    <g fill="#f2ad84" fill-opacity=".85">
-      <use href="#fiorellino" transform="translate(86 46) scale(.95)"/>
-      <use href="#fiorellino" transform="translate(91 54) scale(.75)"/>
-      <use href="#fiorellino" transform="translate(73 84) scale(.8)"/>
-      <ellipse cx="90" cy="101" rx="1.5" ry="2.3" transform="rotate(25 90 101)"/>
-    </g>
-    <path d="M80 70 C83 60 85 52 86 46" stroke="#8b9aa6" stroke-width=".55" fill="none"/>
-    <g fill="#e08655" fill-opacity=".7">
-      <circle cx="86" cy="46" r=".8"/><circle cx="91" cy="54" r=".6"/><circle cx="73" cy="84" r=".6"/>
-    </g>
+    <g transform="translate(47 66) rotate(30)"><path d="M0 0 C-1.4 -1.2 -1.2 -3.6 0 -4.6 C1.2 -3.6 1.4 -1.2 0 0 Z" fill="#f2a67c" stroke="#d27d52" stroke-opacity=".6" stroke-width=".3"/><path d="M0 .4 C-.9 -.4 -1 -1.2 -.9 -1.8 M0 .4 C.9 -.4 1 -1.2 .9 -1.8" fill="none" stroke="#7f9a7a" stroke-width=".45"/></g>
+    <g transform="translate(-46 37) rotate(-35)"><path d="M0 0 C-1.4 -1.2 -1.2 -3.6 0 -4.6 C1.2 -3.6 1.4 -1.2 0 0 Z" fill="#f2a67c" stroke="#d27d52" stroke-opacity=".6" stroke-width=".3"/><path d="M0 .4 C-.9 -.4 -1 -1.2 -.9 -1.8 M0 .4 C.9 -.4 1 -1.2 .9 -1.8" fill="none" stroke="#7f9a7a" stroke-width=".45"/></g>
+    <g transform="translate(-24 88) rotate(200)"><path d="M0 0 C-1.4 -1.2 -1.2 -3.6 0 -4.6 C1.2 -3.6 1.4 -1.2 0 0 Z" fill="#f2a67c" stroke="#d27d52" stroke-opacity=".6" stroke-width=".3"/><path d="M0 .4 C-.9 -.4 -1 -1.2 -.9 -1.8 M0 .4 C.9 -.4 1 -1.2 .9 -1.8" fill="none" stroke="#7f9a7a" stroke-width=".45"/></g>
+    <g transform="translate(42 100) rotate(150)"><path d="M0 0 C-1.4 -1.2 -1.2 -3.6 0 -4.6 C1.2 -3.6 1.4 -1.2 0 0 Z" fill="#f2a67c" stroke="#d27d52" stroke-opacity=".6" stroke-width=".3"/><path d="M0 .4 C-.9 -.4 -1 -1.2 -.9 -1.8 M0 .4 C.9 -.4 1 -1.2 .9 -1.8" fill="none" stroke="#7f9a7a" stroke-width=".45"/></g>
   </g>
 </svg>

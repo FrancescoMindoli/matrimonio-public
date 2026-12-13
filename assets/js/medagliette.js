@@ -23,7 +23,8 @@
     velo.setAttribute('role', 'dialog');
     velo.setAttribute('aria-label', 'La medaglietta: ' + FRASE);
     var copia = document.createElement('img');
-    copia.src = img.getAttribute('data-vicina') || img.src; copia.alt = FRASE;   // da vicino: la versione con la frase ben marcata copia.className = 'medaglia-vicina__foto';
+    copia.src = img.getAttribute('data-vicina') || img.src; copia.alt = FRASE;   // da vicino: la versione con la frase ben marcata
+    copia.className = 'medaglia-vicina__foto';
     copia.style.width = a.largh + 'px';
     velo.appendChild(copia);
     var chiudi = document.createElement('button');
