@@ -30,9 +30,9 @@
   // ---- Partecipazione: ogni riga larga quanto nell'immagine originale --------
   // data-fit raggruppa le righe con lo stesso stile; data-larghezza (frazione della carta) sta sulla riga di riferimento
   var SCALA_TESTO = 1.08;   // testo un po' più grande dell'originale (8/12/2026): 1 = stessa larghezza dell'immagine
-  function adattaRighe() {
+  function adattaRighe(forza) {   // forza: rifà il calcolo (quando arrivano i font veri, prima si misurava il font di riserva)
     document.querySelectorAll('.invito-carta').forEach(function (carta) {
-      var W = carta.clientWidth; if (W < 200 || carta.dataset.adattata) return;
+      var W = carta.clientWidth; if (W < 200 || (carta.dataset.adattata && forza !== true)) return;
       carta.dataset.adattata = '1';
       var gruppi = {};
       carta.querySelectorAll('[data-fit]').forEach(function (el) { (gruppi[el.dataset.fit] = gruppi[el.dataset.fit] || []).push(el); });
@@ -47,8 +47,8 @@
       });
     });
   }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(adattaRighe);
-  window.addEventListener('load', adattaRighe);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { adattaRighe(true); });
+  window.addEventListener('load', function () { adattaRighe(true); });
   if ('ResizeObserver' in window) {
     var ro = new ResizeObserver(function () { adattaRighe(); });   // serve solo se all'inizio il biglietto non aveva ancora una larghezza
     document.querySelectorAll('.invito-carta').forEach(function (c) { ro.observe(c); });

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -2 40 56" width="40" height="56">
+  <!-- il tratto delle catenelle che passa davanti alla piastrina ed entra nel foro. Generato da catene2.py -->
+  <defs><g id="pallino">
+    <circle r=".88" fill="#aba191" stroke="#4a4339" stroke-opacity=".6" stroke-width=".24"/>
+    <circle cx="-.28" cy="-.3" r=".3" fill="#f1ece3" fill-opacity=".55"/>
+  </g></defs>
+  <g><!-- sx_davanti -->
+    <path d="M-12.00 45.80 L-11.93 45.48 L-11.88 45.11 L-11.82 44.68 L-11.75 44.20 L-11.66 43.65 L-11.53 43.04 L-11.36 42.38 L-11.14 41.65 L-10.86 40.86 L-10.50 40.00 L-10.40 39.77" fill="none" stroke="#5e564b" stroke-width=".35" stroke-opacity=".55"/>
+    <use href="#pallino" x="-12.00" y="45.80"/>
+    <use href="#pallino" x="-11.70" y="43.92"/>
+    <use href="#pallino" x="-11.28" y="42.07"/>
+    <use href="#pallino" x="-10.63" y="40.29"/>
+  </g>
+  <g><!-- dx_davanti -->
+    <path d="M11.00 51.80 L10.96 51.49 L10.93 51.13 L10.90 50.71 L10.86 50.24 L10.81 49.71 L10.74 49.12 L10.63 48.45 L10.47 47.71 L10.27 46.90 L10.00 46.00 L9.92 45.76" fill="none" stroke="#5e564b" stroke-width=".35" stroke-opacity=".55"/>
+    <use href="#pallino" x="11.00" y="51.80"/>
+    <use href="#pallino" x="10.83" y="49.91"/>
+    <use href="#pallino" x="10.54" y="48.03"/>
+    <use href="#pallino" x="10.06" y="46.19"/>
+  </g>
+</svg>

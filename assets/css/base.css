@@ -95,7 +95,7 @@ h1, h2, h3, p { margin: 0; }
 /* sfondo sfocato della partecipazione: sta sotto le decorazioni e sfuma nel colore della pagina */
 .pagina::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: max(100svh, 640px); z-index: 0; pointer-events: none;
-  background: linear-gradient(rgb(var(--bg-rgb) / .55), rgb(var(--bg-rgb) / .55)), url("../img/partecipazione-fondo-blur.webp") center / cover no-repeat;
+  background: linear-gradient(rgb(var(--bg-rgb) / .55), rgb(var(--bg-rgb) / .55)), url("../img/partecipazione-ufficiale-blur.webp") center / cover no-repeat;
   -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
 }
@@ -136,7 +136,7 @@ h1, h2, h3, p { margin: 0; }
 .invito-carta {
   position: relative; z-index: 1; container-type: inline-size; aspect-ratio: 2 / 3;
   width: min(100%, max(420px, calc((100svh - var(--nav-h) - 150px) * 2 / 3)));
-  background: url("../img/partecipazione-fondo.webp") center / 100% 100% no-repeat;
+  background: url("../img/partecipazione-ufficiale.webp") center / 100% 100% no-repeat;
   filter: var(--img-filter);
 }
 @media (min-width: 760px) { .invito-carta { box-shadow: 0 24px 60px rgb(var(--sh) / .28); border-radius: 3px; } }
@@ -148,23 +148,23 @@ h1, h2, h3, p { margin: 0; }
   width: max-content; white-space: nowrap; text-align: center; line-height: 1.25;
   font-size: var(--fs); margin: 0;
 }
-.ic--nomi   { --y: 30.73%; --fs: 9.5cqw; font-family: var(--f-nomi); font-weight: 400; color: var(--titolo); }
+.ic--nomi   { --y: 21.4%; --fs: 9.5cqw; font-family: var(--f-nomi); font-weight: 400; color: var(--titolo); }
 .ic--nomi span { padding: 0 .12em; }
-.ic--caps   { --fs: 2.3cqw; font-family: var(--f-caps); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--titolo); }
+.ic--caps   { --fs: 2.3cqw; font-family: var(--f-caps); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--titolo); }
 .ic--caps-s { --fs: 2cqw; }
 .ic--oro    { color: var(--accento); }
 .ic--script { font-family: var(--f-nomi); color: var(--accento); }
-.ic--data   { --y: 46.4%; --dx: -.24%; --fs: 6.3cqw; }
-.ic--villa  { --y: 71.5%; --dx: -.15%; --fs: 5.6cqw; }
-.ic--chiesa { --y: 58.93%; --dx: -.34%; --fs: 5.6cqw; }
+.ic--data   { --y: 36.28%; --dx: .51%; --fs: 6.3cqw; }
+.ic--villa  { --y: 71.68%; --dx: -.15%; --fs: 5.6cqw; }
+.ic--chiesa { --y: 52.78%; --dx: -.39%; --fs: 5.6cqw; }
 .ic--frase  { --fs: 3cqw; font-family: var(--f-frase); color: var(--titolo); }
-.ic--lieti1 { --y: 38.71%; --dx: -.24%; }  .ic--lieti2 { --y: 40.91%; --dx: .93%; }
-.ic--rito1  { --y: 53.98%; --dx: .2%; }  .ic--rito2  { --y: 55.88%; --dx: .1%; }
-.ic--alle   { --y: 61.63%; --dx: .49%; }
+.ic--lieti1 { --y: 28.37%; }  .ic--lieti2 { --y: 30.86%; }
+.ic--rito1  { --y: 44.73%; --dx: -.44%; }  .ic--rito2  { --y: 47.27%; }
+.ic--alle   { --y: 57.18%; }  .ic--altidona { --y: 76.66%; }
 /* come in 0150: "ALLE" alto quanto le righe in maiuscoletto sopra, l'ora con cifre maiuscole un po' più grandi */
 .ic--alle b { font-weight: inherit; font-size: 1em; letter-spacing: inherit; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }   /* l'orario come le altre parole, non in grassetto (richiesta di Valeria) */
-.ic--seg1   { --y: 65.99%; --dx: .49%; }  .ic--seg2   { --y: 67.96%; --dx: .2%; }
-.ic--frase1 { --y: 92.65%; }  .ic--frase2 { --y: 95.0%; }
+.ic--seg1   { --y: 63.13%; }  .ic--seg2   { --y: 65.67%; }
+.ic--frase1 { --y: 91.6%; }  .ic--frase2 { --y: 94.8%; }
 /* numero di giocatore (= ID d'invito): piccolo, in un angolo, senza spiegazioni */
 .invito-carta__giocatore { position: absolute; top: 2.6%; right: 5%; font-family: var(--f-caps); font-weight: 600; font-size: 2.3cqw; letter-spacing: .14em; color: #c6a15b; opacity: .8; }
 .invito-carta__giocatore[hidden] { display: none; }
@@ -270,8 +270,9 @@ h1, h2, h3, p { margin: 0; }
 /* catenelle e medagliette dondolano insieme, appese al pallino */
 .medagliette__appese { position: absolute; top: 0; left: 0; width: 0; height: 0; transform-origin: 0 0; animation: dondola 5.6s ease-in-out infinite alternate; filter: drop-shadow(1px 3px 2px rgb(var(--sh) / .22)); }
 .medagliette__catene { position: absolute; top: -2px; left: -20px; width: 40px; max-width: none; height: auto; }
-/* la catenella passa nell'anellino della piastrina, 2.7px sotto il bordo alto: lì è il perno */
-.medaglietta { position: absolute; width: 30px; translate: -50% 0; transform-origin: 50% 2.7px; }
+.medagliette__catene--davanti { z-index: 1; }
+/* la catenella passa nel foro della piastrina, 10.5px sotto il bordo alto: lì è il perno. Il tratto davanti al foro è un secondo strato sopra le piastrine */
+.medaglietta { position: absolute; width: 30px; translate: -50% 0; transform-origin: 50% 10.5px; }
 .medaglietta--sx { left: -12px; top: 35.3px; transform: rotate(5deg); }
 .medaglietta--dx { left: 11px; top: 41.3px; transform: rotate(-4deg); }
 .medaglietta img { display: block; width: 100%; height: auto; }
