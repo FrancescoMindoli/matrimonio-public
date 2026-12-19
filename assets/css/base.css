@@ -5,20 +5,20 @@
   --nav-h: 76px;
   color-scheme: light;
 
-  /* Tema SABBIA (predefinito): sabbia al tramonto, testo scuro */
-  --bg: #ddd0bd;          --bg-rgb: 221 208 189;
-  --bg-alt: #d2c3ad;
-  --carta: #ebdfcc;
+  /* Colori: sabbia calda (scelta definitiva, 19/12/2026), testo scuro */
+  --bg: #e0d1b9;          --bg-rgb: 224 209 185;
+  --bg-alt: #d5c4a8;
+  --carta: #ede0ca;
   --testo: #262b36;
   --titolo: #1b2f56;      /* nomi e titoli */
   --label: #30497a;       /* etichette in maiuscoletto */
-  --accento: #9c5f24;     /* oro: date, orari, dettagli */
+  --accento: #9a5e23;     /* oro: date, orari, dettagli */
   --vivo: #c4561f;        /* hover, voce attiva, focus */
-  --linea: #a98138;       --linea-rgb: 169 129 56;
+  --linea: #a98139;       --linea-rgb: 169 129 57;
   --sh: 50 35 20;         /* colore delle ombre */
   --btn-bg: #1e3560;  --btn-bg-hover: #3d5a8a;  --btn-fg: #fff;
   --vetro: rgb(255 255 255 / .4);
-  --polaroid: #f4ead9;
+  --polaroid: #f5ebd8;
   --img-filter: saturate(.95) brightness(.93);
   --deco-opacita: .8;
 
@@ -28,17 +28,16 @@
   --f-caps: "Cormorant SC", serif;      /* maiuscoletto */
   --f-script: var(--f-nomi);
   --f-serif: "Cormorant Garamond", Georgia, serif;
-}
 
-/* Tema SABBIA CALDA: a metà tra la sabbia e l'ocra di prima, un po' più calda della sabbia ma meno gialla */
-:root[data-tema="calda"] {
-  --bg: #e0d1b9;          --bg-rgb: 224 209 185;
-  --bg-alt: #d5c4a8;
-  --carta: #ede0ca;
-  --polaroid: #f5ebd8;
-  --accento: #9a5e23;
-  --linea: #a98139;       --linea-rgb: 169 129 57;
-  --deco-opacita: .8;
+  /* Font della partecipazione: in prova, si scelgono col selettore (data-font su <html>). Predefinito: "ora" */
+  --ic-script: "Great Vibes", cursive;
+  --ic-frase: "Great Vibes", cursive;
+  --ic-caps: "Cormorant SC", serif;  --ic-caps-peso: 600;  --ic-caps-sp: .05em;
+}
+:root[data-font="prima"] { --ic-caps-peso: 500; --ic-caps-sp: .1em; }
+:root[data-font="proposta"] {
+  --ic-script: "Alex Brush", cursive;  --ic-frase: "Alex Brush", cursive;
+  --ic-caps: "Cinzel", serif;  --ic-caps-peso: 500;  --ic-caps-sp: .06em;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -95,7 +94,7 @@ h1, h2, h3, p { margin: 0; }
 /* sfondo sfocato della partecipazione: sta sotto le decorazioni e sfuma nel colore della pagina */
 .pagina::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: max(100svh, 640px); z-index: 0; pointer-events: none;
-  background: linear-gradient(rgb(var(--bg-rgb) / .55), rgb(var(--bg-rgb) / .55)), url("../img/partecipazione-ufficiale-blur.webp") center / cover no-repeat;
+  background: linear-gradient(rgb(var(--bg-rgb) / .55), rgb(var(--bg-rgb) / .55)), url("../img/partecipazione-chiara-blur.webp") center / cover no-repeat;
   -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
 }
@@ -136,8 +135,7 @@ h1, h2, h3, p { margin: 0; }
 .invito-carta {
   position: relative; z-index: 1; container-type: inline-size; aspect-ratio: 2 / 3;
   width: min(100%, max(420px, calc((100svh - var(--nav-h) - 150px) * 2 / 3)));
-  background: url("../img/partecipazione-ufficiale.webp") center / 100% 100% no-repeat;
-  filter: var(--img-filter);
+  background: url("../img/partecipazione-chiara.webp") center / 100% 100% no-repeat;
 }
 @media (min-width: 760px) { .invito-carta { box-shadow: 0 24px 60px rgb(var(--sh) / .28); border-radius: 3px; } }
 .invito-carta > p { display: contents; }
@@ -148,16 +146,16 @@ h1, h2, h3, p { margin: 0; }
   width: max-content; white-space: nowrap; text-align: center; line-height: 1.25;
   font-size: var(--fs); margin: 0;
 }
-.ic--nomi   { --y: 21.4%; --fs: 9.5cqw; font-family: var(--f-nomi); font-weight: 400; color: var(--titolo); }
+.ic--nomi   { --y: 21.4%; --fs: 9.5cqw; font-family: var(--ic-script); font-weight: 400; color: var(--titolo); }
 .ic--nomi span { padding: 0 .12em; }
-.ic--caps   { --fs: 2.3cqw; font-family: var(--f-caps); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--titolo); }
+.ic--caps   { --fs: 2.3cqw; font-family: var(--ic-caps); font-weight: var(--ic-caps-peso); letter-spacing: var(--ic-caps-sp); text-transform: uppercase; color: var(--titolo); }
 .ic--caps-s { --fs: 2cqw; }
 .ic--oro    { color: var(--accento); }
-.ic--script { font-family: var(--f-nomi); color: var(--accento); }
+.ic--script { font-family: var(--ic-script); color: var(--accento); }
 .ic--data   { --y: 36.28%; --dx: .51%; --fs: 6.3cqw; }
 .ic--villa  { --y: 71.68%; --dx: -.15%; --fs: 5.6cqw; }
 .ic--chiesa { --y: 52.78%; --dx: -.39%; --fs: 5.6cqw; }
-.ic--frase  { --fs: 3cqw; font-family: var(--f-frase); color: var(--titolo); }
+.ic--frase  { --fs: 3cqw; font-family: var(--ic-frase); color: var(--titolo); }
 .ic--lieti1 { --y: 28.37%; }  .ic--lieti2 { --y: 30.86%; }
 .ic--rito1  { --y: 44.73%; --dx: -.44%; }  .ic--rito2  { --y: 47.27%; }
 .ic--alle   { --y: 57.18%; }  .ic--altidona { --y: 76.66%; }
@@ -478,18 +476,17 @@ h1, h2, h3, p { margin: 0; }
 .anteprima { position: fixed; left: 8px; bottom: 8px; z-index: 60; font: 600 12px/1 system-ui, sans-serif; background: rgb(var(--sh) / .9); color: #fff; padding: 8px 12px; border-radius: 999px; }
 .anteprima a { color: #fff; text-decoration: none; }
 
-/* ===== Selettore tema (sabbia / sabbia calda) ===== */
+/* ===== Selettore font della partecipazione (prima / ora / proposta), come era quello dei temi ===== */
 .tema { display: flex; align-items: center; gap: 8px; }
 .tema__label { display: none; font-family: var(--f-caps); letter-spacing: .18em; text-transform: uppercase; font-size: .8rem; color: var(--label); }
 .tema button {
-  width: 26px; height: 26px; padding: 0; border-radius: 50%; cursor: pointer;
-  border: 2px solid var(--linea); background: var(--sw); transition: transform .2s, outline-offset .2s;
+  width: 30px; height: 30px; padding: 0; border-radius: 50%; cursor: pointer; line-height: 1;
+  border: 2px solid var(--linea); background: var(--carta); color: var(--titolo); font: 600 15px/1 var(--f-caps);
+  transition: transform .2s, outline-offset .2s;
 }
 .tema button:hover { transform: scale(1.12); }
 .tema button[aria-pressed="true"] { outline: 2px solid var(--vivo); outline-offset: 2px; }
 .tema button:focus-visible { outline: 2px solid var(--vivo); outline-offset: 3px; }
-.tema button[data-tema="medio"]  { --sw: linear-gradient(135deg, #ddd0bd 50%, #b9835a 50%); }
-.tema button[data-tema="calda"]  { --sw: linear-gradient(135deg, #e0d1b9 50%, #bf8f5c 50%); }
 .tema--stage { position: fixed; top: 14px; right: 14px; z-index: 120; padding: 6px 10px; border-radius: 999px; background: rgb(var(--bg-rgb) / .8); border: 1px solid rgb(var(--linea-rgb) / .4); }
 .tema--stage .tema__label { display: block; }
 @media (min-width: 760px) {

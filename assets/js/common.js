@@ -6,26 +6,31 @@
   // nel form → ⋮ → "Ottieni link precompilato", compila i due campi, copia il link e prendi i due "entry.…"
   var FORM = { url: 'https://docs.google.com/forms/d/1Jdj8ftyOJkd56ZJkbd_2I8ksS0ZXs066I9ru7IHeKyQ/viewform', campoNome: '', campoId: '' };
 
-  // ---- Tema: sabbia (predefinito) / sabbia calda ----------------------------------
-  var TEMI = [['medio', 'Tema sabbia'], ['calda', 'Tema sabbia calda']];
+  // ---- Font della partecipazione: in prova (prima / ora / proposta), poi se ne tiene uno ----
+  // (i colori sono definitivi: sabbia calda. Il selettore dei temi è diventato questo)
+  var FONT = [['prima', '1 · Font di prima'], ['ora', '2 · Font di ora'], ['proposta', '3 · Font proposto']];
   var root = document.documentElement;
-  function temaCorrente() { var t = root.getAttribute('data-tema'); return t === 'calda' ? t : 'medio'; }
-  function applicaTema(t) {
-    if (t === 'medio') root.removeAttribute('data-tema'); else root.setAttribute('data-tema', t);
-    try { localStorage.setItem('tema', t); } catch (e) {}
-    document.querySelectorAll('.tema button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tema') === t); });
+  function fontCorrente() { var f = root.getAttribute('data-font'); return f === 'prima' || f === 'proposta' ? f : 'ora'; }
+  function applicaFont(f, primaVolta) {
+    if (f === 'ora') root.removeAttribute('data-font'); else root.setAttribute('data-font', f);
+    try { localStorage.setItem('font', f); } catch (e) {}
+    document.querySelectorAll('.tema button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-font') === f); });
+    if (primaVolta) return;
+    adattaRighe(true);                                         // subito, e di nuovo quando il font nuovo è arrivato
+    void document.body.offsetWidth;
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { adattaRighe(true); });
   }
   var slots = document.querySelectorAll('[data-tema-slot]');
   slots.forEach(function (slot) {
-    slot.classList.add('tema'); slot.setAttribute('role', 'group'); slot.setAttribute('aria-label', 'Colori del sito');
-    var l = document.createElement('span'); l.className = 'tema__label'; l.textContent = 'Tema'; slot.appendChild(l);
-    TEMI.forEach(function (x) {
-      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-tema', x[0]);
-      b.setAttribute('aria-label', x[1]); b.title = x[1]; b.addEventListener('click', function () { applicaTema(x[0]); });
+    slot.classList.add('tema'); slot.setAttribute('role', 'group'); slot.setAttribute('aria-label', 'Font della partecipazione');
+    var l = document.createElement('span'); l.className = 'tema__label'; l.textContent = 'Font'; slot.appendChild(l);
+    FONT.forEach(function (x) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-font', x[0]); b.textContent = String(FONT.indexOf(x) + 1);
+      b.setAttribute('aria-label', x[1]); b.title = x[1]; b.addEventListener('click', function () { applicaFont(x[0]); });
       slot.appendChild(b);
     });
   });
-  if (slots.length) applicaTema(temaCorrente());
+  if (slots.length) applicaFont(fontCorrente(), true);
 
   // ---- Partecipazione: ogni riga larga quanto nell'immagine originale --------
   // data-fit raggruppa le righe con lo stesso stile; data-larghezza (frazione della carta) sta sulla riga di riferimento
