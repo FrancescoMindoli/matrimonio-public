@@ -32,17 +32,18 @@ body.bloccato { overflow: hidden; height: 100svh; }
 .busta:hover { filter: drop-shadow(0 2px 2px rgb(var(--sh) / .22)) drop-shadow(0 24px 32px rgb(var(--sh) / .38)); }
 .busta:focus-visible { outline: 3px solid var(--vivo); outline-offset: 8px; border-radius: 6px; }
 .busta > span { position: absolute; display: block; }
+/* la busta è disegnata in SVG da busta-svg.js: finché non è pronta resta nascosta (niente busta provvisoria al primo caricamento) */
+.stage:not(.bp-svg) .busta, .stage:not(.bp-svg) .stage__nomi, .stage:not(.bp-svg) .stage__hint { visibility: hidden; }
 .busta > span:not(.busta__lettera) { background-position: 0 0; background-size: 100% 100%; background-repeat: no-repeat; }
 .busta__dietro, .busta__davanti, .busta__ombra, .busta__aletta, .busta__spago, .busta__lavanda, .busta__sigillo { transition: opacity .7s ease, transform .45s; }
 .stage.uscita .busta > span:not(.busta__lettera) { opacity: 0; }
 .stage.uscita .busta { filter: none; }
 
-.busta__dietro  { inset: 0; z-index: 1; background-image: url("../img/busta-dietro.webp"); }   /* l'interno, visto nella V */
-.busta__davanti { inset: 0; z-index: 4; background-image: url("../img/busta-davanti.webp"); }  /* la tasca: alette laterali e inferiore */
-.busta__ombra   { inset: 0; z-index: 5; background-image: url("../img/busta-ombra.webp"); }   /* ombra dell'aletta chiusa sulla tasca */
+.busta__dietro  { inset: 0; z-index: 1; }   /* l'interno, visto nella V */
+.busta__davanti { inset: 0; z-index: 4; }  /* la tasca: alette laterali e inferiore */
+.busta__ombra   { inset: 0; z-index: 5; }   /* ombra dell'aletta chiusa sulla tasca */
 .busta__aletta {
   left: 0; right: 0; top: 0; height: 62.86%; z-index: 6; transform-origin: top center; transform: rotateX(0);
-  background-image: url("../img/busta-aletta.webp");
   transition: transform .8s cubic-bezier(.4,.1,.3,1), z-index 0s .45s, opacity .7s ease;
 }
 /* girando, l'aletta perde luce; l'interno (già capovolto) compare a metà rotazione e torna in luce quando si posa */
@@ -50,11 +51,11 @@ body.bloccato { overflow: hidden; height: 100svh; }
   content: ""; position: absolute; inset: 0; background: rgb(16 24 44);
   -webkit-mask: var(--sagoma) 0 0 / 100% 100% no-repeat; mask: var(--sagoma) 0 0 / 100% 100% no-repeat;
 }
-.busta__aletta::after { --sagoma: url("../img/busta-aletta.webp"); opacity: 0; transition: opacity .4s ease-in; }
-.busta__dentro { position: absolute; inset: 0; background: url("../img/busta-aletta-dentro.webp") 0 0 / 100% 100% no-repeat; opacity: 0; transition: opacity 0s .4s; }
-.busta__dentro::after { --sagoma: url("../img/busta-aletta-dentro.webp"); opacity: .45; transition: opacity .1s; }
-.busta__spago   { inset: 0; z-index: 8; background-image: url("../img/busta-spago.webp"); }
-.busta__lavanda { inset: 0; z-index: 7; background-image: url("../img/busta-lavanda.webp"); transform-origin: 56% 66%; }
+.busta__aletta::after { opacity: 0; transition: opacity .4s ease-in; }
+.busta__dentro { position: absolute; inset: 0; opacity: 0; transition: opacity 0s .4s; }
+.busta__dentro::after { opacity: .45; transition: opacity .1s; }
+.busta__spago   { inset: 0; z-index: 8; }
+.busta__lavanda { inset: 0; z-index: 7; transform-origin: 56% 66%; }
 
 /* La lettera contiene il biglietto vero della home (busta.js ce lo sposta all'avvio):
    chiusa sta dentro la busta (tagliata sul fondo), poi sale, esce e vola al suo posto nella pagina. */
